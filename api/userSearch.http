@@ -1,2 +1,11 @@
 GET http://localhost:3000/users/search?domains=gooogle.com,yahhoo.com HTTP/1.1
 content-type: application/json
+
+# {
+#     {
+#         "id":2,
+#         "name":"test2",
+#         "email":"tester@gmail.com",
+#         "create_at":"2025-11-08"
+#     }
+# }

@@ -44,39 +44,21 @@ export default function userAggregateRouter(knex) {
       case 'by_domain':
         // email のドメイン別ユーザー数
         sql = `
-        SELECT COUNT(*) ,
-        SUBSTRING_INDEX(email,'@',-1) as domain,
-        COUNT(*) as user_count
-        FROM users
-        ${where}
-        GROUP BY domain
-        ORDER BY user_count DESC, domain ASC       
+          
         `;
         break;
 
       case 'by_day':
         // 日別の登録数
         sql = `
-        SELECT 
-            DATE(created_at) AS day,
-            COUNT(*) AS user_count 
-        FROM users 
-        ${where} 
-        GROUP BY day
-        ORDER BY day   
+          
         `;
         break;
 
       case 'by_month':
         // 月別の登録数
         sql = `
-        SELECT 
-            DATE_FORMAT(created_at,'%Y-%m') As month,
-            COUNT(*) as by_month 
-        FROM users 
-        ${where}      
-        GROUP BY month
-        ORDER BY month    
+          
         `;
         break;
 
